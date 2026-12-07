@@ -4,7 +4,7 @@
   url: "/apps/zhuzi-tianqi/"
   category: Android
   intro: 实时天气与空气质量预报，支持多城市切换、生活指数提醒；界面简洁无广告，离线也能查看未来 15 天趋势。
-  version: 1.0.0
+  version: 2.6.15
   size: 12.4 MB
   updated: 2026-11-08
   download: "https://sfwind.cn/AppPrivacy/apk/BambooWeather_20220524_V2.6.8.apk"
@@ -20,7 +20,7 @@
   url: "/apps/laijizhang/"
   category: Android
   intro: 极简记账工具，秒记收支、自动分类统计，支持多账户与月度报表，帮你轻松看清每一笔钱的去向。
-  version: 1.0.0
+  version: 3.3.1
   size: 8.1 MB
   updated: 2026-11-08
   download: "https://sfwind.cn/AppPrivacy/apk/laijizhang_20230614_V3.2.1.apk"
@@ -35,7 +35,7 @@
   url: "/apps/zhuyue/"
   category: Android
   intro: 清爽的 RSS 订阅阅读器，聚合你关注的博客与资讯，离线缓存、已读标记，打造无干扰的阅读空间。
-  version: 1.0.0
+  version: 1.0.12
   size: 9.6 MB
   updated: 2026-11-08
   download: "https://sfwind.cn/AppPrivacy/apk/BambooRSS_20240722_V1.0.11.apk"
@@ -70,7 +70,7 @@
   url: "/apps/zhuzi-gushici/"
   category: Android
   intro: 每天一首古诗词，附注释与赏析，支持背诵打卡与随机温习，在碎片时间里感受中文之美。
-  version: 1.0.0
+  version: 1.1.1
   size: 7.3 MB
   updated: 2026-11-08
   download: "https://sfwind.cn/AppPrivacy/apk/BambooPoem_20220614_V1_0_1.apk"
