@@ -1,0 +1,13 @@
+{% if link.tag == 'qr' %}
+<button type="button" class="card card--gzh" data-gzh-open data-gzh-name="{{ link.gzh_name }}" data-gzh-qr="{{ link.url | relative_url }}">
+  <span class="tag">{{ link.tag }}</span>
+  <h3>{{ link.name }}</h3>
+  <p>{{ link.desc }}</p>
+</button>
+{% else %}
+<a class="card" href="{{ link.url }}" {% if link.url contains 'http' %}target="_blank" rel="noopener"{% endif %}>
+  <span class="tag">{{ link.tag }}</span>
+  <h3>{{ link.name }}</h3>
+  <p>{{ link.desc }}</p>
+</a>
+{% endif %}

@@ -1,0 +1,7 @@
+<a class="card{% if project.notice %} card--notice{% endif %}" href="{{ project.url }}" data-category="{{ project.category }}" {% if project.notice %}data-notice="{{ project.notice }}" data-name="{{ project.name }}"{% endif %} {% if project.url != '#' %}target="_blank" rel="noopener"{% endif %}>
+  <div style="height:64px;background:var(--accent-soft);border-radius:8px;margin-bottom:12px;"></div>
+  {% if project.category %}<span class="tag">{{ project.category }}</span>{% endif %}
+  <h3>{{ project.name }}</h3>
+  <p>{{ project.desc }}</p>
+  <span class="more">{% if project.notice %}敬请期待 ›{% else %}查看详情 ›{% endif %}</span>
+</a>

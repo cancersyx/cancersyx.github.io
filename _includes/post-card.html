@@ -1,0 +1,5 @@
+<a class="card" href="{{ post.url | relative_url }}">
+  <h3>{{ post.title }}</h3>
+  <p>{{ post.date | date: '%Y-%m-%d' }}</p>
+  <p>{{ post.excerpt | strip_html | truncate: 60 }}</p>
+</a>

@@ -1,0 +1,142 @@
+# 软件作品
+- name: 竹子天气
+  desc: 一款天气 APP。
+  url: "/apps/zhuzi-tianqi/"
+  category: Android
+  intro: 实时天气与空气质量预报，支持多城市切换、生活指数提醒；界面简洁无广告，离线也能查看未来 15 天趋势。
+  version: 1.0.0
+  size: 12.4 MB
+  updated: 2026-11-08
+  download: "https://sfwind.cn/AppPrivacy/apk/BambooWeather_20220524_V2.6.8.apk"
+  icon: "/assets/img/zhuzi-tianqi/icon_bamboo_216.png"
+  screenshots:
+    - "/assets/img/zhuzi-tianqi/01.jpg"
+    - "/assets/img/zhuzi-tianqi/02.jpg"
+    - "/assets/img/zhuzi-tianqi/03.jpg"
+    - "/assets/img/zhuzi-tianqi/04.jpg"
+    - "/assets/img/zhuzi-tianqi/05.jpg"
+- name: 来记账
+  desc: 最实用的记账软件。
+  url: "/apps/laijizhang/"
+  category: Android
+  intro: 极简记账工具，秒记收支、自动分类统计，支持多账户与月度报表，帮你轻松看清每一笔钱的去向。
+  version: 1.0.0
+  size: 8.1 MB
+  updated: 2026-11-08
+  download: "https://sfwind.cn/AppPrivacy/apk/laijizhang_20230614_V3.2.1.apk"
+  icon: "/assets/img/laijizhang/icon_launcher.png"
+  screenshots:
+    - "/assets/img/laijizhang/01.jpg"
+    - "/assets/img/laijizhang/02.jpg"
+    - "/assets/img/laijizhang/03.jpg"
+    - "/assets/img/laijizhang/04.jpg"
+- name: 竹阅
+  desc: 一款 RSS 订阅软件。
+  url: "/apps/zhuyue/"
+  category: Android
+  intro: 清爽的 RSS 订阅阅读器，聚合你关注的博客与资讯，离线缓存、已读标记，打造无干扰的阅读空间。
+  version: 1.0.0
+  size: 9.6 MB
+  updated: 2026-11-08
+  download: "https://sfwind.cn/AppPrivacy/apk/BambooRSS_20240722_V1.0.11.apk"
+  icon: "/assets/img/zhuyue/Logo_192x192.png"
+  screenshots:
+    - "/assets/img/zhuyue/screencut_0.png"
+    - "/assets/img/zhuyue/screencut_1.png"
+    - "/assets/img/zhuyue/screencut_2.png"
+    - "/assets/img/zhuyue/screencut_3.png"
+- name: 竹子工具箱
+  desc: 一款包含多种工具的 APP。
+  url: "/apps/zhuzi-gongjuxiang/"
+  category: Android
+  intro: 一站式实用工具合集，涵盖日常计算、单位换算、文本处理等小工具，即开即用，无需联网。
+  version: 1.0.0
+  size: 15.2 MB
+  updated: 2026-11-08
+- name: 竹子阅读器
+  desc: 一款本地书籍阅读 APP。
+  url: "/apps/zhuzi-yueduqi/"
+  category: Android
+  intro: 本地电子书阅读器，支持多种格式导入，护眼排版、进度同步与笔记标注，安静读书不喧哗。
+  version: 1.0.0
+  size: 11.8 MB
+  updated: 2026-11-08
+  download: "https://sfwind.cn/AppPrivacy/apk/BambooReader_20261206_1_.apk"
+  screenshots:
+    - "/assets/img/zhuzi-yueduqi/01.jpg"
+    - "/assets/img/zhuzi-yueduqi/02.jpg"
+- name: 竹子诗词
+  desc: 每日一词。
+  url: "/apps/zhuzi-gushici/"
+  category: Android
+  intro: 每天一首古诗词，附注释与赏析，支持背诵打卡与随机温习，在碎片时间里感受中文之美。
+  version: 1.0.0
+  size: 7.3 MB
+  updated: 2026-11-08
+  download: "https://sfwind.cn/AppPrivacy/apk/BambooPoem_20220614_V1_0_1.apk"
+  icon: "/assets/img/zhuzi-gushici/LOGO_216.png"
+  screenshots:
+    - "/assets/img/zhuzi-gushici/01.jpg"
+    - "/assets/img/zhuzi-gushici/02.jpg"
+    - "/assets/img/zhuzi-gushici/03.jpg"
+- name: 竹子轻游
+  desc: 一款玩离线小游戏的 APP。
+  url: "/apps/zhuzi-qingyou/"
+  category: Android
+  intro: 内置多款离线小游戏，无需联网即可随时开玩，界面清爽、即点即玩，通勤碎片时间也能轻松解压。
+  version: 1.0.0
+  size: 10.0 MB
+  updated: 2026-11-08
+- name: 竹子相册
+  desc: 一款相册 APP。
+  url: "/apps/zhuzi-xiangce/"
+  category: Android
+  intro: 本地相册管理工具，支持相册分类、整理与快速浏览，保护隐私不上传云端，安静存放你的每一张照片。
+  version: 1.0.0
+  size: 10.0 MB
+  updated: 2026-11-08
+- name: 竹子清单
+  desc: 一款清单工具 APP。
+  url: "/apps/zhuzi-qingdan/"
+  category: Android
+  intro: 简洁高效的清单工具，随手记录待办与购物清单，支持勾选完成与分类管理，让日常事务井井有条。
+  version: 1.0.0
+  size: 10.0 MB
+  updated: 2026-11-08
+- name: 竹影眠
+  desc: 一款助眠 APP。
+  url: "#"
+  category: HarmonyOS
+  notice: coming
+- name: 填满水缸
+  desc: 一款纯粹的打卡小程序，日积月累，感受坚持的力量。
+  url: "/tianman-shuigang/"
+  category: 小程序
+- name: 缩略图快取
+  desc: 一款 B站视频封面提取小程序。
+  url: "https://cover-extract-landing.app.workbuddy.host/?sharecode=MV6M2KQT4Q"
+  category: 小程序
+- name: 清排Markdown
+  desc: 一款专注中文排版与多平台适配的 Markdown 编辑器。
+  url: "https://www.copymd.xyz/"
+  category: 网站
+- name: 竹节AI工具集
+  desc: 一个为中文用户整理与发现 AI 工具的轻量导航平台。
+  url: "https://www.nodebamboo.com/"
+  category: 网站
+- name: WordTap
+  desc: 纯本地网页背词工具：手敲补全挖空字母，用「动手」代替死记，每天 5 分钟真记住。内置小学到雅思 7 级、1.8 万词离线库，间隔复习、本地保存、一键备份，无账号无广告，打开即练。
+  url: "https://wordtap.app.workbuddy.host/?sharecode=64DL2ZNNDO"
+  category: 网站
+- name: ZonProbe
+  desc: Edge 浏览器插件，亚马逊选品与评论分析工具，支持多站点与 CSV 导出。
+  url: "https://microsoftedge.microsoft.com/addons/detail/zonprobe-amazon-review-/mncblcnklbikcclmcdnlijfifoemifal?hl=zh-CN"
+  category: 插件
+- name: 竹子工具箱PC版
+  desc: 竹子工具箱的 Windows PC 版本。
+  url: "/bamboo-toolbox-pc/"
+  category: Windows
+- name: 房贷计算器PC版
+  desc: Windows 桌面端房贷计算器。
+  url: "/mortgage-calculator/"
+  category: Windows

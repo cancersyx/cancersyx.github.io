@@ -1,0 +1,43 @@
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <div class="nav-group">
+      {% assign current_url = page.url | relative_url %}
+      <nav class="site-nav">
+        {% for item in site.nav %}
+          {% assign item_url = item.url | relative_url %}
+          {% assign active = false %}
+          {% if item_url == '/' %}
+            {% if current_url == '/' %}{% assign active = true %}{% endif %}
+          {% elsif page.layout == 'post' and item_url == '/blog/' %}
+            {% assign active = true %}
+          {% elsif current_url == item_url %}
+            {% assign active = true %}
+          {% else %}
+            {% assign item_len = item_url.size %}
+            {% assign url_prefix = current_url | slice: 0, item_len %}
+            {% if url_prefix == item_url %}{% assign active = true %}{% endif %}
+          {% endif %}
+          <a href="{{ item.url | relative_url }}" {% if active %}class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="切换主题">
+        <span id="theme-icon"></span>
+      </button>
+      <div id="theme-menu" class="theme-menu" role="menu" hidden>
+        <button class="theme-opt" type="button" role="menuitemradio" data-mode="light" aria-checked="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.4" y2="4.6"/></svg>
+          浅色
+        </button>
+        <button class="theme-opt" type="button" role="menuitemradio" data-mode="dark" aria-checked="false">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+          深色
+        </button>
+        <button class="theme-opt" type="button" role="menuitemradio" data-mode="system" aria-checked="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          跟随系统
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

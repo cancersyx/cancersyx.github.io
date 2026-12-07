@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>房贷计算器 · Windows 桌面端 · 免安装单文件</title>
+<meta name="description" content="离线、免安装的 Windows 房贷计算器。等额本息、等额本金、组合贷、提前还款，逐月还款计划一键导出。">
+<style>
+  :root {
+    --bg: #0d1119;
+    --bg-soft: #131925;
+    --surface: #1a2130;
+    --surface-2: #202a3b;
+    --border: #2b3648;
+    --text: #e8edf5;
+    --text-muted: #97a3b6;
+    --primary: #3b82f6;
+    --primary-hover: #5b9bff;
+    --primary-soft: rgba(59, 130, 246, 0.14);
+    --radius: 10px;
+    --radius-lg: 16px;
+    --maxw: 1080px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------------- 导航 ---------------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(13, 17, 25, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+  .brand__mark {
+    width: 30px; height: 30px;
+    display: grid; place-items: center;
+    background: var(--primary);
+    border-radius: 8px;
+    color: #fff;
+  }
+  .nav__links { display: flex; gap: 28px; font-size: 14px; color: var(--text-muted); }
+  .nav__links a { transition: color .2s; }
+  .nav__links a:hover { color: var(--text); }
+  .nav__cta {
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background .2s;
+  }
+  .nav__cta:hover { background: var(--primary-hover); }
+
+  /* ---------------- Hero ---------------- */
+  .hero { padding: 88px 0 72px; }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-soft);
+    color: #8ab8ff;
+    border: 1px solid rgba(59,130,246,.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 22px;
+  }
+  .badge__dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+  .hero h1 {
+    font-size: clamp(34px, 4.4vw, 52px);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -.02em;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--primary-hover); }
+  .hero__sub { font-size: 17px; color: var(--text-muted); max-width: 480px; margin-bottom: 32px; }
+  .hero__actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background .2s, transform .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--primary { background: var(--primary); color: #fff; }
+  .btn--primary:hover { background: var(--primary-hover); }
+  .btn--ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn--ghost:hover { background: var(--surface-2); }
+  .btn--large { padding: 16px 40px; font-size: 17px; border-radius: 10px; }
+  .hero__version { margin-top: 20px; font-size: 13px; color: var(--text-muted); }
+
+  /* 软件界面真实截图 */
+  .hero__shot {
+    display: block; width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+
+  /* ---------------- 数据条 ---------------- */
+  .stats { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--bg-soft); }
+  .stats__grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .stat { text-align: center; padding: 34px 12px; }
+  .stat + .stat { border-left: 1px solid var(--border); }
+  .stat strong { display: block; font-size: 32px; font-weight: 700; color: var(--text); }
+  .stat span { font-size: 14px; color: var(--text-muted); }
+
+  /* ---------------- 通用 section ---------------- */
+  .section { padding: 88px 0; }
+  .section__head { text-align: center; margin-bottom: 48px; }
+  .section__head h2 { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+  .section__head p { color: var(--text-muted); font-size: 16px; }
+
+  /* 功能卡 */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--primary); transform: translateY(-3px); }
+  .card__icon {
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    background: var(--primary-soft);
+    color: #8ab8ff;
+    border-radius: 10px;
+    margin-bottom: 18px;
+  }
+  .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .card p { color: var(--text-muted); font-size: 14px; }
+
+  /* 计算方式 */
+  .methods { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .methods__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .method {
+    display: flex;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .method__num {
+    flex: 0 0 34px; height: 34px;
+    display: grid; place-items: center;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .method h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .method p { color: var(--text-muted); font-size: 14px; }
+
+  /* 下载区 */
+  .download { padding: 88px 0; }
+  .download__box {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    border-radius: var(--radius-lg);
+    padding: 64px 40px;
+    text-align: center;
+  }
+  .download__box h2 { font-size: 34px; font-weight: 700; margin-bottom: 14px; }
+  .download__box p { color: #dbeafe; font-size: 16px; margin-bottom: 30px; }
+  .btn--white { background: #fff; color: #1e40af; }
+  .btn--white:hover { background: #e8f0ff; }
+  .download__meta { margin-top: 20px; font-size: 13px; color: #bfdbfe; }
+
+  /* 页脚 */
+  .footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--text-muted); font-size: 13px; }
+  .footer a { color: #8ab8ff; }
+
+  @media (max-width: 860px) {
+    .nav__links { display: none; }
+    .hero { padding: 56px 0 48px; }
+    .hero__grid { grid-template-columns: 1fr; gap: 36px; }
+    .stats__grid { grid-template-columns: 1fr; }
+    .stat + .stat { border-left: 0; border-top: 1px solid var(--border); }
+    .cards, .methods__grid { grid-template-columns: 1fr; }
+    .section { padding: 60px 0; }
+    .download__box { padding: 48px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 导航 -->
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top">
+      <span class="brand__mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-7h6v7"/></svg>
+      </span>
+      房贷计算器
+    </a>
+    <nav class="nav__links">
+      <a href="#features">功能</a>
+      <a href="#methods">计算方式</a>
+      <a href="#download">下载</a>
+    </nav>
+    <a class="nav__cta" href="https://sfwind.cn/AppPrivacy/desktop/MortgageCalculator.exe">立即下载</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="badge"><span class="badge__dot"></span>Windows 桌面端 · 免安装</span>
+        <h1>算清每一笔<span>月供</span></h1>
+        <p class="hero__sub">离线运行的房贷计算工具。等额本息、等额本金、组合贷、提前还款，一次算清；逐月还款计划一目了然，随时导出留档。</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="https://sfwind.cn/AppPrivacy/desktop/MortgageCalculator.exe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            下载 Windows 版
+          </a>
+          <a class="btn btn--ghost" href="#features">查看功能</a>
+        </div>
+        <p class="hero__version">v1.0 · 单文件 8.9 MB · 支持 Windows 10/11</p>
+      </div>
+
+      <!-- 软件界面真实截图 -->
+      <img class="hero__shot" src="../assets/img/mortgage-calculator/screenshot.png" alt="房贷计算器软件界面：等额本息计算与还款计划表">
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <section class="stats">
+    <div class="wrap stats__grid">
+      <div class="stat"><strong>8.9 MB</strong><span>单文件，拷走即用</span></div>
+      <div class="stat"><strong>0</strong><span>网络请求，数据留在本地</span></div>
+      <div class="stat"><strong>4 种</strong><span>计算模式，覆盖常见场景</span></div>
+    </div>
+  </section>
+
+  <!-- 功能卡 -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section__head">
+        <h2>为算房贷这件事，做扎实</h2>
+        <p>输入参数即时校验，结果清晰呈现，计划表随时可查</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <span class="card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m5 15 4-5 4 3 6-8"/></svg>
+          </span>
+          <h3>多种还款方式</h3>
+          <p>等额本息月供固定、等额本金逐月递减；组合贷公积金与商贷分笔测算，再合并汇总。</p>
+        </div>
+        <div class="card">
+          <span class="card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+          </span>
+          <h3>逐月还款计划</h3>
+          <p>完整展示每一期的月供、本金、利息与剩余本金，360 期流畅滚动，一键导出 CSV 留档。</p>
+        </div>
+        <div class="card">
+          <span class="card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 7H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </span>
+          <h3>提前还款测算</h3>
+          <p>对比「减少月供」与「缩短年限」两种方案，算清节省的利息，提前还款决策有据可依。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 计算方式 -->
+  <section class="section methods" id="methods">
+    <div class="wrap">
+      <div class="section__head">
+        <h2>四种计算方式，按需取用</h2>
+        <p>从看房试算到在贷决策，一个工具全流程覆盖</p>
+      </div>
+      <div class="methods__grid">
+        <div class="method"><span class="method__num">01</span><div><h3>等额本息</h3><p>每月还款额固定，前期利息占比高、后期本金占比高，适合收入稳定的家庭。</p></div></div>
+        <div class="method"><span class="method__num">02</span><div><h3>等额本金</h3><p>每月偿还本金相同，月供逐月递减，总利息更少，前期还款压力相对较大。</p></div></div>
+        <div class="method"><span class="method__num">03</span><div><h3>组合贷</h3><p>公积金贷款与商业贷款分别设置金额、利率、年限，各自计算后合并为统一还款计划。</p></div></div>
+        <div class="method"><span class="method__num">04</span><div><h3>提前还款</h3><p>输入已还期数与提前还款额，比较两种模式下的新月供、新期限和节省利息。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载 -->
+  <section class="download" id="download">
+    <div class="wrap">
+      <div class="download__box">
+        <h2>现在就下载，开始算</h2>
+        <p>8.9 MB 单文件，双击即用。不需要安装，不联网，不收集任何数据。</p>
+        <a class="btn btn--white btn--large" href="https://sfwind.cn/AppPrivacy/desktop/MortgageCalculator.exe">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          下载 MortgageCalculator.exe
+        </a>
+        <p class="download__meta">v1.0 · Windows 10/11 · 需系统自带 WebView2（Win10 1803+ 与 Win11 已内置）</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">房贷计算器 · 离线、免费、无广告 · <a href="https://sfwind.cn/AppPrivacy/desktop/MortgageCalculator.exe">下载 Windows 版</a></div>
+</footer>
+
+</body>
+</html>

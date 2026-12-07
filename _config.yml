@@ -1,3 +1,24 @@
-theme: jekyll-theme-slate
-title: EWorld's HomePage
-description: Bookmark this to keep an eye on my project updates!
+title: 换元不配限
+description: EWorld 的个人站 — Android Developer，记录博客与软件作品
+author: EWorld
+url: "https://sfwind.cn"
+baseurl: ""
+
+# 顶部导航
+nav:
+  - title: 首页
+    url: /
+  - title: 博客
+    url: /blog/
+  - title: 作品
+    url: /projects/
+  - title: 关于
+    url: /about/
+
+# 构建设置
+markdown: kramdown
+permalink: pretty
+exclude:
+  - README.md
+  - CNAME
+  - "*.legacy.html"

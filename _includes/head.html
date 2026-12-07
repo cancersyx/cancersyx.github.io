@@ -1,0 +1,17 @@
+<meta charset="utf-8">
+<script>
+  (function () {
+    try {
+      var m = localStorage.getItem('theme') || 'system';
+      var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var t = (m === 'dark') || (m === 'system' && d) ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title and page.title != "首页" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="Shortcut Icon" href="{{ '/favicon.ico' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>

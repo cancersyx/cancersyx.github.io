@@ -1,0 +1,22 @@
+# 外链导航（顺序即展示顺序：公众号打头）
+- name: 公众号
+  tag: qr
+  url: /images/qrcode_eworld.jpg
+  desc: 微信扫码关注
+  gzh_name: 换元不配限
+- name: CSDN
+  tag: blog
+  url: https://blog.csdn.net/itmonkeyking
+  desc: 技术博客
+- name: GitHub
+  tag: code
+  url: https://github.com/cancersyx
+  desc: 代码仓库
+- name: 掘金
+  tag: blog
+  url: https://juejin.cn/user/577a92a6165abd005525c831
+  desc: 技术分享
+- name: 博客园
+  tag: blog
+  url: https://www.cnblogs.com/EWorld/
+  desc: 早期博客

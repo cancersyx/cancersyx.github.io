@@ -1,0 +1,34 @@
+<div class="app-dl">
+  <div class="app-dl-head">
+    {% if app.icon %}
+      <img class="app-dl-icon" src="{{ app.icon | relative_url }}" alt="{{ app.name }}">
+    {% else %}
+      <div class="app-dl-icon app-dl-icon--ph">{{ app.name | slice: 0, 1 }}</div>
+    {% endif %}
+    <div class="app-dl-meta">
+      <h3>{{ app.name }}</h3>
+      <p class="app-dl-info">
+        {% if app.version %}v{{ app.version }}{% endif %}{% if app.size %} · {{ app.size }}{% endif %}{% if app.updated %} · 更新于 {{ app.updated }}{% endif %}
+      </p>
+    </div>
+    {% if app.download and app.download != "#" %}
+      <a class="btn-primary app-dl-btn" href="{{ app.download }}" target="_blank" rel="noopener">下载</a>
+    {% else %}
+      <button class="btn-primary app-dl-btn" type="button" disabled>下载</button>
+    {% endif %}
+  </div>
+
+  <p class="app-dl-intro">{{ app.intro }}</p>
+
+  <div class="app-dl-shots">
+    {% if app.screenshots %}
+      {% for shot in app.screenshots %}
+        <img class="app-dl-shot" src="{{ shot | relative_url }}" alt="截图">
+      {% endfor %}
+    {% else %}
+      <div class="app-dl-shot app-dl-shot--ph">截图 1</div>
+      <div class="app-dl-shot app-dl-shot--ph">截图 2</div>
+      <div class="app-dl-shot app-dl-shot--ph">截图 3</div>
+    {% endif %}
+  </div>
+</div>

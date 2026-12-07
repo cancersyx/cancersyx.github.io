@@ -1,0 +1,9 @@
+---
+layout: page
+---
+{% assign app = site.data.projects | where: "name", page.slug | first %}
+{% if app %}
+  {% include app-download.html %}
+{% else %}
+  <p class="app-missing">未找到「{{ page.slug }}」的应用信息。</p>
+{% endif %}

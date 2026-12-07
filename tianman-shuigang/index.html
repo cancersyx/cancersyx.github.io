@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>填满水缸 · 每天加一滴水，日积月累</title>
+  <meta name="description" content="填满水缸微信小程序：每天给自己的水缸加一滴水，看着水位慢慢上涨。断签不清零，累计数据永远保留。">
+  <style>
+    :root {
+      --blue-50: #E6F1FB;
+      --blue-100: #B5D4F4;
+      --blue-200: #85B7EB;
+      --blue-400: #378ADD;
+      --blue-600: #185FA5;
+      --blue-800: #0C447C;
+      --ink: #11324f;
+      --muted: #4a6b88;
+      --border: rgba(24, 95, 165, 0.18);
+      --bg: #f6fbff;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, var(--blue-50) 0%, #ffffff 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-top: 36px;
+    }
+    .hero-text { flex: 1; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-logo {
+      width: 60px; height: 60px; border-radius: 16px;
+      object-fit: cover; border: 1px solid var(--blue-200); background: #fff;
+    }
+    .brand-name { font-size: 26px; font-weight: 700; color: var(--blue-800); }
+    .badge {
+      margin-left: 8px;
+      font-size: 12px; color: var(--blue-600);
+      background: #fff; border: 1px solid var(--blue-200);
+      border-radius: 999px; padding: 2px 10px; font-weight: 500;
+    }
+    .slogan { margin: 10px 0 0; font-size: 15px; color: var(--blue-600); }
+    .hero-desc { margin: 16px 0 0; font-size: 15px; color: var(--ink); max-width: 480px; }
+    .qr-card {
+      flex-shrink: 0; background: #fff; border: 1px solid var(--blue-200);
+      border-radius: 14px; padding: 14px; text-align: center;
+    }
+    .qr-card img { width: 130px; height: 130px; object-fit: contain; display: block; }
+    .qr-card p { margin: 8px 0 0; font-size: 12px; color: var(--blue-600); }
+
+    /* Section */
+    section { margin-top: 48px; }
+    .sec-title { font-size: 20px; font-weight: 700; color: var(--blue-800); margin: 0 0 6px; }
+    .sec-sub { font-size: 14px; color: var(--blue-600); margin: 0 0 22px; }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .step {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .step-num {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--blue-600); color: #fff; font-size: 15px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+    }
+    .step h3 { font-size: 15px; font-weight: 600; color: var(--blue-800); margin: 0 0 6px; }
+    .step p { font-size: 13.5px; color: var(--muted); margin: 0; }
+
+    /* Features */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+    }
+    .feature h3 { font-size: 14.5px; font-weight: 600; color: var(--blue-600); margin: 0 0 6px; }
+    .feature p { font-size: 13.5px; color: var(--ink); margin: 0; }
+
+    /* Screenshots */
+    .shots {
+      display: flex; gap: 16px; overflow-x: auto; padding-bottom: 12px;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    }
+    .shot {
+      flex-shrink: 0; text-align: center; scroll-snap-align: start;
+    }
+    .shot img {
+      width: 190px; border-radius: 16px; border: 1px solid var(--blue-200);
+      display: block; background: #fff;
+    }
+    .shot figcaption { font-size: 13px; color: var(--blue-600); margin-top: 8px; }
+    .shots-hint { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+
+    /* Footer */
+    .foot {
+      margin-top: 48px; background: var(--blue-50); border: 1px solid var(--border);
+      border-radius: 20px; padding: 30px; text-align: center; margin-bottom: 40px;
+    }
+    .foot img { width: 110px; height: 110px; object-fit: contain; }
+    .foot p.tip { margin: 10px 0 0; font-size: 15px; font-weight: 600; color: var(--blue-800); }
+    .foot p.meta { margin: 8px 0 0; font-size: 12.5px; color: var(--blue-600); }
+
+    @media (max-width: 720px) {
+      .hero { flex-direction: column; align-items: flex-start; padding: 24px; gap: 20px; }
+      .qr-card { align-self: center; }
+      .steps, .features { grid-template-columns: repeat(2, 1fr); }
+      .shot img { width: 150px; }
+    }
+    @media (max-width: 460px) {
+      .steps, .features { grid-template-columns: 1fr; }
+      .brand-name { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <section class="hero">
+      <div class="hero-text">
+        <div class="brand">
+          <img class="brand-logo" src="../assets/img/tianman-shuigang/logo.png" alt="填满水缸 LOGO">
+          <span class="brand-name">填满水缸</span>
+          <span class="badge">v1.4.0</span>
+        </div>
+        <p class="slogan">每天加一滴水，日积月累</p>
+        <p class="hero-desc">给自己的水缸每天加一滴水，看着水位慢慢上涨。断签不清零，累计数据永远保留。</p>
+      </div>
+      <div class="qr-card">
+        <img src="../assets/img/tianman-shuigang/qrcode.png" alt="填满水缸小程序码">
+        <p>扫码打开小程序</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">三步，开始你的坚持</h2>
+      <p class="sec-sub">不打卡焦虑、不清零重来，一滴水一滴水攒。</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>每天加一滴水</h3>
+          <p>打开小程序点一下「加水」，水位涨一格。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>看它慢慢满</h3>
+          <p>365 滴装满一缸，缸名可自定义。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>留下坚持痕迹</h3>
+          <p>月历、年热力图看轨迹，海报一键分享。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">为什么用它</h2>
+      <p class="sec-sub">轻、静、省心，数据只属于你。</p>
+      <div class="features">
+        <div class="feature">
+          <h3>断签不清零</h3>
+          <p>漏了几天也没关系，累计数据永远保留。</p>
+        </div>
+        <div class="feature">
+          <h3>数据仅自己可见</h3>
+          <p>存于微信云开发，不绑定手机号。</p>
+        </div>
+        <div class="feature">
+          <h3>免注册登录</h3>
+          <p>打开就能用，不采集位置与通讯录。</p>
+        </div>
+        <div class="feature">
+          <h3>月历 + 年热力图</h3>
+          <p>打卡轨迹一目了然，坚持看得见。</p>
+        </div>
+        <div class="feature">
+          <h3>一键生成海报</h3>
+          <p>保存到相册或发给好友，一起坚持。</p>
+        </div>
+        <div class="feature">
+          <h3>极简无打扰</h3>
+          <p>无广告、无推送，专注坚持本身。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">真实界面一览</h2>
+      <p class="sec-sub">打开就是这几屏：水缸、日历、海报、关于。</p>
+      <div class="shots">
+        <figure class="shot"><img src="../assets/img/tianman-shuigang/shot1.jpg" alt="我的水缸"><figcaption>我的水缸</figcaption></figure>
+        <figure class="shot"><img src="../assets/img/tianman-shuigang/shot2.jpg" alt="月历打卡"><figcaption>月历打卡</figcaption></figure>
+        <figure class="shot"><img src="../assets/img/tianman-shuigang/shot3.jpg" alt="年度热力图"><figcaption>年度热力图</figcaption></figure>
+        <figure class="shot"><img src="../assets/img/tianman-shuigang/shot4.jpg" alt="分享海报"><figcaption>分享海报</figcaption></figure>
+        <figure class="shot"><img src="../assets/img/tianman-shuigang/shot5.jpg" alt="关于"><figcaption>关于</figcaption></figure>
+      </div>
+      <p class="shots-hint">左右滑动查看全部界面 →</p>
+    </section>
+
+    <section class="foot" id="open">
+      <img src="../assets/img/tianman-shuigang/qrcode.png" alt="填满水缸小程序码">
+      <p class="tip">微信扫码，开始填满你的缸</p>
+      <p class="meta">豫ICP备2026049096号 · © 2026 填满水缸</p>
+    </section>
+
+  </div>
+</body>
+</html>
