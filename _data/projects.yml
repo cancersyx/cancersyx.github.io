@@ -4,6 +4,8 @@
   url: "/apps/zhuzi-tianqi/"
   category: Android
   intro: 实时天气与空气质量预报，支持多城市切换、生活指数提醒；界面简洁无广告，离线也能查看未来 15 天趋势。
+  seo_desc: 竹子天气是一款简洁无广告的 Android 天气 APP，提供实时天气与空气质量预报，支持多城市切换、生活指数提醒与未来 15 天趋势查询，离线也能查看天气，是日常出行必备的天气工具。
+  keywords: "竹子天气,天气APP,Android天气,空气质量,天气预报,多城市天气"
   version: 2.6.15
   size: 12.4 MB
   updated: 2026-11-08
@@ -20,6 +22,8 @@
   url: "/apps/laijizhang/"
   category: Android
   intro: 极简记账工具，秒记收支、自动分类统计，支持多账户与月度报表，帮你轻松看清每一笔钱的去向。
+  seo_desc: 来记账是一款极简 Android 记账软件，秒记收支、自动分类统计，支持多账户管理与月度报表，帮你轻松看清每一笔钱的去向，让个人财务管理更简单高效。
+  keywords: "来记账,记账APP,Android记账,个人记账,收支统计,记账软件"
   version: 3.3.1
   size: 8.1 MB
   updated: 2026-11-08
@@ -35,6 +39,8 @@
   url: "/apps/zhuyue/"
   category: Android
   intro: 清爽的 RSS 订阅阅读器，聚合你关注的博客与资讯，离线缓存、已读标记，打造无干扰的阅读空间。
+  seo_desc: 竹阅是一款清爽的 Android RSS 订阅阅读器，聚合你关注的博客与资讯源，支持离线缓存与已读标记，打造无干扰的阅读空间，是信息订阅与资讯阅读的理想选择。
+  keywords: "竹阅,RSS阅读器,Android RSS,资讯订阅,离线阅读,博客订阅"
   version: 1.0.12
   size: 9.6 MB
   updated: 2026-11-08
@@ -50,6 +56,8 @@
   url: "/apps/zhuzi-gongjuxiang/"
   category: Android
   intro: 一站式实用工具合集，涵盖日常计算、单位换算、文本处理等小工具，即开即用，无需联网。
+  seo_desc: 竹子工具箱是一款一站式 Android 实用工具合集，涵盖日常计算、单位换算、文本处理等多种小工具，即开即用、无需联网，把常用工具装进一个 APP。
+  keywords: "竹子工具箱,工具箱APP,Android工具,实用工具,单位换算,文本处理"
   version: 1.0.0
   size: 15.2 MB
   updated: 2026-11-08
@@ -58,6 +66,8 @@
   url: "/apps/zhuzi-yueduqi/"
   category: Android
   intro: 本地电子书阅读器，支持多种格式导入，护眼排版、进度同步与笔记标注，安静读书不喧哗。
+  seo_desc: 竹子阅读器是一款本地电子书阅读 APP，支持多种格式导入、护眼排版、进度同步与笔记标注，专注安静的本地阅读体验，让你随时随地沉浸书海。
+  keywords: "竹子阅读器,电子书阅读器,本地阅读APP,小说阅读,护眼阅读,书城"
   version: 1.0.0
   size: 11.8 MB
   updated: 2026-11-08
@@ -70,6 +80,8 @@
   url: "/apps/zhuzi-gushici/"
   category: Android
   intro: 每天一首古诗词，附注释与赏析，支持背诵打卡与随机温习，在碎片时间里感受中文之美。
+  seo_desc: 竹子诗词是一款每日古诗词学习 APP，每天推荐一首诗词并附注释与赏析，支持背诵打卡与随机温习，在碎片时间里感受中文之美，轻松积累古典文学素养。
+  keywords: "竹子诗词,古诗词APP,每日诗词,诗词赏析,背诵打卡,古典文学"
   version: 1.1.1
   size: 7.3 MB
   updated: 2026-11-08
@@ -84,6 +96,8 @@
   url: "/apps/zhuzi-qingyou/"
   category: Android
   intro: 内置多款离线小游戏，无需联网即可随时开玩，界面清爽、即点即玩，通勤碎片时间也能轻松解压。
+  seo_desc: 竹子轻游是一款 Android 离线小游戏合集 APP，内置多款无需联网即可畅玩的小游戏，界面清爽、即点即玩，通勤、排队等碎片时间随时解压放松。
+  keywords: "竹子轻游,离线小游戏,Android小游戏,休闲游戏,免联网游戏,碎片时间"
   version: 1.0.0
   size: 10.0 MB
   updated: 2026-11-08
@@ -92,6 +106,8 @@
   url: "/apps/zhuzi-xiangce/"
   category: Android
   intro: 本地相册管理工具，支持相册分类、整理与快速浏览，保护隐私不上传云端，安静存放你的每一张照片。
+  seo_desc: 竹子相册是一款注重隐私的本地相册管理 APP，支持相册分类、整理与快速浏览，照片不上传云端，安静存放你的每一张珍贵回忆，本地管理更安全。
+  keywords: "竹子相册,相册APP,本地相册,隐私保护,照片管理,相册分类"
   version: 1.0.0
   size: 10.0 MB
   updated: 2026-11-08
@@ -100,6 +116,8 @@
   url: "/apps/zhuzi-qingdan/"
   category: Android
   intro: 简洁高效的清单工具，随手记录待办与购物清单，支持勾选完成与分类管理，让日常事务井井有条。
+  seo_desc: 竹子清单是一款简洁高效的 Android 清单工具 APP，随手记录待办事项与购物清单，支持勾选完成与分类管理，让日常事务井井有条、不再遗漏。
+  keywords: "竹子清单,清单APP,待办事项,购物清单,to do,任务管理"
   version: 1.0.0
   size: 10.0 MB
   updated: 2026-11-08
@@ -112,6 +130,8 @@
   desc: 一款纯粹的打卡小程序，日积月累，感受坚持的力量。
   url: "/tianman-shuigang/"
   category: 小程序
+  seo_desc: 填满水缸是一款纯粹的打卡小程序，每天给自己的水缸加一滴水，看着水位慢慢上涨。断签不清零、累计数据永远保留，用日积月累感受坚持的力量。
+  keywords: "填满水缸,打卡小程序,坚持打卡,习惯养成,每日打卡,水滴"
 - name: 缩略图快取
   desc: 一款 B站视频封面提取小程序。
   url: "https://cover-extract-landing.app.workbuddy.host/?sharecode=MV6M2KQT4Q"
@@ -136,7 +156,11 @@
   desc: 竹子工具箱的 Windows PC 版本。
   url: "/bamboo-toolbox-pc/"
   category: Windows
+  seo_desc: 竹子工具箱 PC 版是一款 Windows 桌面工具集，10 大分类 113 个工具，基于 Tauri 2 轻量构建，数据默认留在本地。免广告、即开即用，把常用工具装进一个箱子。
+  keywords: "竹子工具箱,Windows工具,PC工具箱,桌面工具集,Tauri,113个工具"
 - name: 房贷计算器PC版
   desc: Windows 桌面端房贷计算器。
   url: "/mortgage-calculator/"
   category: Windows
+  seo_desc: 房贷计算器 PC 版是一款离线免安装的 Windows 房贷计算工具，支持等额本息、等额本金、组合贷与提前还款，逐月还款计划一键导出，单文件双击即用，不联网、不收集数据。
+  keywords: "房贷计算器,Windows房贷计算,等额本息,等额本金,组合贷,还款计划,免安装"
